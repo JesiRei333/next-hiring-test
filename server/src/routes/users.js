@@ -9,7 +9,7 @@ import { enviarCorreoReactivacion } from '../util/mailer.js';
 const r = Router();
 const MOCK_ACTOR_ID = 9999; // admin mock
 
-// --- seed rápido (ya lo tenías)
+
 r.post('/seed', async (_req, res) => {
   try {
     await User.bulkCreate([
@@ -23,19 +23,19 @@ r.post('/seed', async (_req, res) => {
   }
 });
 
-// --- lista solo inactivos por inactividad (igual que antes)
+
 r.get('/inactivos', async (_req, res) => {
   const data = await UserRepo.findInactivos();
   res.json({ data });
 });
 
-// --- NUEVO: listar TODOS (para poder ver activos e inactivos)
+
 r.get('/', async (_req, res) => {
   const data = await UserRepo.findAll();
   res.json({ data });
 });
 
-// --- NUEVO: crear usuario
+
 r.post('/crear', async (req, res) => {
   const { nombre = '', email = '', curp = '' } = req.body || {};
   if (!nombre?.trim() || !email?.trim() || !curp?.trim()) {
@@ -80,7 +80,7 @@ r.post('/crear', async (req, res) => {
   }
 });
 
-// --- NUEVO: toggle activar/desactivar
+
 r.post('/toggle', async (req, res) => {
   const { id_user, activar, motivo_baja, tipo_baja = 1 } = req.body || {};
   if (!id_user || typeof activar !== 'boolean') {
@@ -138,7 +138,7 @@ r.post('/toggle', async (req, res) => {
   }
 });
 
-// --- tu ruta existente de reactivar por inactividad (la mantenemos)
+
 r.post('/reactivar', async (req, res) => {
   const { id_user } = req.body || {};
   const actorId = MOCK_ACTOR_ID;

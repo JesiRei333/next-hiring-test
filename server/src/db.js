@@ -10,5 +10,5 @@ export const sequelize = new Sequelize(
 export async function initDb(models) {
   for (const m of models) if (typeof m.associate === 'function') m.associate();
   await sequelize.authenticate();
-  await sequelize.sync(); // para el examen; en prod usa migraciones
+  await sequelize.sync(); 
 }

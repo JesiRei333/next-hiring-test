@@ -15,7 +15,7 @@ export const User = sequelize.define('users', {
 }, { timestamps: true, underscored: true });
 
 export const UserRepo = {
-  // 👇 agrega este método si no lo tenías
+
   findAll: () => User.findAll({ order: [['id_user','ASC']] }),
 
   findInactivos: () => User.findAll({

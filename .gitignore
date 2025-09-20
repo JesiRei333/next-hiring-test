@@ -1,6 +1,4 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# ---------- Dependencias ----------
 /node_modules
 /.pnp
 .pnp.*
@@ -10,32 +8,59 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
+# ---------- Builds / bundles ----------
 /build
+/dist
+/.next
+/out
+/.turbo
+/.parcel-cache
+/.cache
 
-# misc
-.DS_Store
-*.pem
+# ---------- Next.js ----------
+# (/.next ya cubre cache de SWC, etc.)
 
-# debug
+# ---------- Testing / coverage ----------
+/coverage
+# Playwright
+/playwright-report
+/test-results
+/.playwright
+# Cypress
+/cypress/videos
+/cypress/screenshots
+
+# ---------- Logs ----------
+/logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
+# ---------- Entornos ----------
+# Ignora envs reales pero permite el ejemplo
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+!.env.example
 
-# vercel
+# ---------- Vercel ----------
 .vercel
 
-# typescript
+# ---------- TypeScript ----------
 *.tsbuildinfo
 next-env.d.ts
+
+# ---------- OS / Editores ----------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# ---------- Misceláneo ----------
+*.pem
+*.tgz
